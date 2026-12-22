@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Colour follows the data: raw (violet), flow (blue), ready (teal). */
+:root {
+  color-scheme: dark;
+  --bg: #0b0f17;
+  --surface: #111725;
+  --raised: #192136;
+  --line: #28324a;
+  --ink: #e9edf6;
+  --muted: #a0abc1;
+  --raw: #a394ff;
+  --flow: #6aa8ff;
+  --ready: #45d6bd;
+  --on-accent: #06120f;
+  /* The hero blocks. They carry no text, so light mode can go brighter. */
+  --block-raw: var(--raw);
+  --block-flow: var(--flow);
+  --block-ready: var(--ready);
+  --block-depth: 0.5;
+  --glass: rgb(17 23 37 / 0.72);
+  --shadow: 0 24px 48px -24px rgb(0 0 0 / 0.6);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --raised: #e8ecf5;
+  --line: #ccd4e3;
+  --ink: #111827;
+  --muted: #4b566d;
+  --raw: #5a45d1;
+  --flow: #1d5cc9;
+  --ready: #0a7465;
+  --on-accent: #ffffff;
+  --block-raw: #8f7ff5;
+  --block-flow: #4b8ff5;
+  --block-ready: #25bda3;
+  --block-depth: 0.76;
+  --glass: rgb(255 255 255 / 0.78);
+  --shadow: 0 24px 48px -28px rgb(30 45 80 / 0.35);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-raw: var(--raw);
+  --color-flow: var(--flow);
+  --color-ready: var(--ready);
+  --color-on-accent: var(--on-accent);
+  --color-glass: var(--glass);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+  --shadow-panel: var(--shadow);
+  --radius-block: 4px;
+  --radius-panel: 12px;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--flow);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--ready);
+    color: var(--on-accent);
+  }
+}
+
+/* Archivo's width axis: headings run wide, everything else stays normal. */
+@utility type-hero {
+  /* Also follows screen height, so the hero fits short laptop screens. */
+  font-size: clamp(2rem, min(1.2rem + 3.4vw, 9svh), 4.5rem);
+  font-stretch: 106%;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+
+@utility type-section {
+  font-size: clamp(1.8rem, 1.3rem + 2vw, 2.9rem);
+  font-stretch: 112%;
+  font-weight: 620;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+@utility type-card {
+  font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+  font-stretch: 108%;
+  font-weight: 620;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 77rem;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Empty image slots: a faint grid of cells waiting for data. */
+@utility cells {
+  background-color: var(--raised);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center;
+}
+
+/* Header rule doubles as reading progress. */
+.progress {
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--raw), var(--flow), var(--ready));
+}
+
+.hero-glow {
+  background:
+    radial-gradient(42% 60% at 8% 82%, color-mix(in srgb, var(--raw) 20%, transparent), transparent),
+    radial-gradient(42% 60% at 94% 78%, color-mix(in srgb, var(--ready) 17%, transparent), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .page-in {
+    animation: page-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .hero-glow {
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  /* Pure CSS reveals: where unsupported, content is simply visible. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes drift {
+  to {
+    opacity: 0.7;
+    transform: translateX(2.5%);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
