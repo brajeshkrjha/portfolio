@@ -45,13 +45,19 @@ The home page shows only the tools marked `core: true` in `skills.ts`. The stack
 
 **Diagrams.** Each step has `x` and `y` in percent. Use two rows (about `y: 28` and `y: 76`), because narrow screens swap the axes.
 
-**Before you share the site,** set `showPlaceholders` to `false` in `site.ts`. That hides every "To add" note.
+**Missing details.** Set `showPlaceholders` to `true` in `site.ts` while editing to see "To add" notes and empty image slots. Keep it `false` on the live site.
+
+## Put it live on Vercel
+
+In the Vercel project settings, set **Root Directory** to `frontend`. Every push to `main` then deploys the site.
+
+The backend is optional. Without `BACKEND_URL`, the contact form opens the visitor's email app with the message filled in.
 
 ## Settings
 
 Copy `frontend/.env.example` to `frontend/.env.local`, and `backend/.env.example` to `backend/.env`.
 
-- `NEXT_PUBLIC_SITE_URL` sets the address in metadata and the sitemap.
+- `NEXT_PUBLIC_SITE_URL` sets the address in metadata and the sitemap. It defaults to `https://brajeshjha.vercel.app`.
 - The SMTP settings email you each contact message. Start uvicorn with `--env-file backend/.env` to use them. Without them, messages are only saved to `backend/data/messages.jsonl`, so set them up on any host that wipes its disk.
 
 ## Check it

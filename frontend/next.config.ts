@@ -11,10 +11,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // The browser only talks to this site. FastAPI sits behind it.
+  // The browser only talks to this site. FastAPI sits behind it, when there is one.
   async rewrites() {
-    const backend = process.env.BACKEND_URL ?? "http://127.0.0.1:8000";
-    return [{ source: "/api/:path*", destination: `${backend}/api/:path*` }];
+    const backend = process.env.BACKEND_URL ?? (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : null);
+    return !backend ? [] : [{ source: "/api/:path*", destination: `${backend}/api/:path*` }];
   },
 };
 

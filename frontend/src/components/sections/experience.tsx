@@ -3,6 +3,7 @@ import { Section } from "@/components/ui/section";
 import { TagList } from "@/components/ui/tag";
 import { Todo } from "@/components/ui/todo";
 import { organizations } from "@/content/experience";
+import { site } from "@/content/site";
 
 export function Experience() {
   return (
@@ -11,7 +12,7 @@ export function Experience() {
         {organizations.map((org) => (
           <li key={org.name} className="grid gap-x-12 gap-y-6 lg:grid-cols-[17.5rem_1fr]">
             <div className="flex items-center gap-4 self-start lg:sticky lg:top-24">
-              <MediaSlot media={org.logo} fit="contain" compact sizes="4rem" className="size-16 shrink-0" />
+              {(org.logo.src || site.showPlaceholders) && <MediaSlot media={org.logo} fit="contain" compact sizes="4rem" className="size-16 shrink-0" />}
               <h3 className="type-card">{org.name}</h3>
             </div>
             <div>

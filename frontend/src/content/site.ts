@@ -2,12 +2,12 @@ import type { Media } from "./types";
 
 export const site = {
   /**
-   * While true, missing details show as dashed "To add" notes.
-   * Set to false before you share the site and every note disappears.
+   * Set to true while editing to show missing details as dashed "To add" notes
+   * and empty image slots. Keep it false on the live site.
    */
-  showPlaceholders: true,
+  showPlaceholders: false,
 
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://brajeshjha.vercel.app",
   name: "Brajesh Kumar Jha",
   role: "Data Engineer",
   employer: "Advance Auto Parts",

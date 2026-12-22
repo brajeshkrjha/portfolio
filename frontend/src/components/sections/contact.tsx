@@ -11,6 +11,9 @@ const links = [
   { label: "View resume", href: site.resume, icon: FileText },
 ];
 
+/** Without a backend, the form hands the message to the visitor's email app. */
+const hasApi = Boolean(process.env.BACKEND_URL) || process.env.NODE_ENV === "development";
+
 export function Contact() {
   return (
     <Section id="contact" className="border-t border-line bg-surface/50" heading="Got data in the wrong shape? Let's talk." intro="If you're hiring for a data team, wrestling with a pipeline, or want to compare notes on Airflow and Iceberg, write to me.">
@@ -24,7 +27,7 @@ export function Contact() {
             </li>
           ))}
         </ul>
-        <ContactForm />
+        <ContactForm hasApi={hasApi} />
       </div>
     </Section>
   );
